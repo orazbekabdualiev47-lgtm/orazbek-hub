@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Orazbek Hub — оқыту, кәсіби портфолио және турнирлер платформасы" />
+  <title>Orazbek Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="features.css" />
+  <link rel="stylesheet" href="illustrations.css" />
+  <link rel="stylesheet" href="tournament-intro.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Orazbek Hub басты беті"><span>O</span> Orazbek Hub</a>
+    <nav id="nav">
+      <a class="active" href="#home">Басты бет</a>
+      <a href="#about">Мен туралы</a>
+      <a href="#achievements">Жетістіктер</a>
+      <a href="#learning">Оқу орталығы</a>
+      <a href="#tournaments">Турнирлер</a>
+    </nav>
+    <button class="outline small" id="loginBtn">Жеке кабинет</button>
+    <button class="menu" id="menuBtn" aria-label="Мәзір">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">ОҚУ • ДАМУ • ЖАРЫС</div>
+        <h1>Білім мен бастама<br><em>бір кеңістікте.</em></h1>
+        <p>Оразбек Абдуалиевтің кәсіби портфолиосы, авторлық оқу материалдары және студенттік турнирлер платформасы.</p>
+        <div class="actions">
+          <a class="primary" href="#learning">Оқуды бастау <span>→</span></a>
+          <a class="ghost" href="#tournaments">Турнирге қатысу</a>
+        </div>
+        <div class="trust"><span>✓</span> Студенттерге түсінікті &nbsp; <span>✓</span> Нәтижеге бағытталған</div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="portrait"><img src="hero-illustration.png" alt="Университет студенттері білім сайысында"><div class="live">● ONLINE</div></div>
+        <div class="profile-mini">
+          <span>ОҚЫТУШЫ • ҰЙЫМДАСТЫРУШЫ</span>
+          <h3>Оразбек Асқарұлы<br>Абдуалиев</h3>
+          <p>Әлем тілдері кафедрасы</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats reveal" aria-label="Көрсеткіштер">
+      <div><strong>3+</strong><span>оқу бағыты</span></div>
+      <div><strong>4</strong><span>турнир форматы</span></div>
+      <div><strong>24/7</strong><span>материалға қолжетімділік</span></div>
+      <div><strong>3 тіл</strong><span>платформа интерфейсі</span></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head reveal"><div><span class="kicker">ПРОФИЛЬ</span><h2>Мен туралы</h2></div><p>Білім беру, студенттік белсенділік және заманауи технологияны біріктіретін кәсіби кеңістік.</p></div>
+      <div class="about-grid reveal">
+        <article class="about-main"><h3>Оқытушы және жоба ұйымдастырушысы</h3><p>Мен ағылшын тілін оқытуда студенттің еркін сөйлеуіне, шығармашылық тапсырмаларға және тәжірибелік нәтижеге басымдық беремін. Университет студенттеріне арналған квиздер, Spelling Bee, Brain Ring және басқа білім сайыстарын ұйымдастырамын.</p><div class="chips"><span>English teaching</span><span>EdTech</span><span>Event management</span><span>Research</span></div></article>
+        <article class="info-card"><span>ҚЫЗМЕТІ</span><b>Оқытушы</b><span>КАФЕДРА</span><b>Әлем тілдері кафедрасы</b><span>УНИВЕРСИТЕТ</span><b>Tashenev University</b><span>ДӘРЕЖЕСІ</span><b>Педагогика ғылымдарының магистрі</b></article>
+      </div>
+    </section>
+
+    <section class="section achievements" id="achievements">
+      <div class="section-head reveal"><div><span class="kicker">БІЛІКТІЛІК</span><h2>Сертификаттар</h2></div><p>Кәсіби даму, бағалау, инклюзивті білім беру және тіл оқыту бағыттарындағы біліктілікті арттыру нәтижелері.</p></div>
+      <div class="certificate-grid reveal" id="certificateGrid"></div>
+    </section>
+
+    <section class="section soft" id="learning">
+      <div class="section-head reveal"><div><span class="kicker">ОҚУ ОРТАЛЫҒЫ</span><h2>Курстар мен материалдар</h2></div><p>Қысқа түсіндірме, практикалық тапсырма және нәтижені бақылау — барлығы бір жерде.</p></div>
+      <div class="cards reveal" id="courseCards"></div>
+    </section>
+
+    <section class="section" id="tournaments">
+      <div class="section-head reveal"><div><span class="kicker coral">ТУРНИРЛЕР</span><h2>Өзіңді сынап көр</h2></div><button class="ghost" id="codeBtn">Қатысу кодын енгізу</button></div>
+      <article class="tournament-intro reveal">
+        <div class="intro-mark">OA</div>
+        <div>
+          <span class="kicker">МЕН ЖӘНЕ МЕНІҢ БАСТАМАЛАРЫМ</span>
+          <h3>Сәлем! Бұл — Оразбек ағайың.</h3>
+          <p>Бұл турнирлер студенттердің білімін тексеру үшін ғана емес, бірге ойлану, еркін сөйлеу, жаңа адамдармен танысу және өз қабілетін көрсету үшін ұйымдастырылды. Әр бастамамда білім, шығармашылық және достық бәсеке қатар жүреді.</p>
+          <p class="intro-note">Қатысу үшін өзіңе ұнаған турнирді таңдап, қысқа тіркелу формасын толтыр. Қалған ақпаратты осы жерден көре аласың.</p>
+        </div>
+      </article>
+      <div class="tournament-layout reveal">
+        <article class="featured">
+          <div class="featured-top"><span class="status">ТІРКЕЛУ АШЫҚ</span><span>15 қаңтар • 15:00</span></div>
+          <div><span class="icon">💡</span><h3>INGENIUM QUIZ</h3><p>5 адамнан тұратын командаларға арналған зияткерлік сайыс. Логика, кино, музыка және жалпы білім.</p></div>
+          <div class="featured-bottom"><div><small>ҚАТЫСУШЫЛАР</small><b><span id="participantCount">18</span> / 30 команда</b></div><button class="primary register" data-event="INGENIUM QUIZ">Тіркелу →</button></div>
+        </article>
+        <div class="event-list" id="eventList"></div>
+      </div>
+    </section>
+
+    <section class="section soft" id="history">
+      <div class="section-head reveal"><div><span class="kicker">МҰРАҒАТ</span><h2>Турнирлер тарихы</h2></div><div class="history-actions"><button class="ghost" id="addHistoryBtn">＋ Өткен турнирді қосу</button><button class="outline" id="addPhotoBtn">Сурет жүктеу</button></div></div>
+      <div class="history-grid reveal" id="historyGrid"></div>
+      <input type="file" accept="image/*" multiple id="photoInput" hidden>
+    </section>
+
+    <section class="cta reveal"><div><span>ЖАҢА МҮМКІНДІККЕ ДАЙЫНСЫЗ БА?</span><h2>Оқыңыз. Қатысыңыз.<br>Нәтиже көрсетіңіз.</h2></div><a class="light-btn" href="#learning">Мүмкіндіктерді көру →</a></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span>O</span> Orazbek Hub</a><p>© 2026 Оразбек Абдуалиев. Білім мен бастама платформасы.</p><div><a href="#about">Профиль</a><a href="#learning">Оқу</a><a href="#tournaments">Турнирлер</a></div></footer>
+
+  <dialog id="modal">
+    <button class="close" id="closeModal">×</button>
+    <div id="modalContent"></div>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
