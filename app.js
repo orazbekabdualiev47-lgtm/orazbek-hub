@@ -27,8 +27,23 @@ document.querySelector('#closeModal').onclick=()=>modal.close();
 document.querySelector('#menuBtn').onclick=()=>document.querySelector('#nav').classList.toggle('open');
 document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.querySelector('#nav').classList.remove('open'));
 document.querySelector('#codeBtn').onclick=()=>{content.innerHTML=`<form class="form" id="codeForm"><h2>Қатысу коды</h2><p>Ұйымдастырушы берген кодты енгізіңіз.</p><input required maxlength="8" placeholder="Мысалы: QUIZ2026"><button class="primary">Жалғастыру</button></form>`;modal.showModal();document.querySelector('#codeForm').onsubmit=e=>{e.preventDefault();showToast('Код тексерілді');modal.close()}};
-const api=async(path,options={})=>{try{const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});return await r.json()}catch{return {error:'Серверге қосылу мүмкін болмады'}}};
-document.querySelector('#loginBtn').onclick=async()=>{const status=await api('/api/status'),setup=!status.adminConfigured;content.innerHTML=`<form class="form" id="loginForm"><h2>${setup?'Әкімші кабинетін орнату':'Әкімші кабинеті'}</h2><p>${setup?'Алғашқы құпиясөзіңізді өзіңіз орнатыңыз.':'Басқару бөліміне кіру.'}</p><label>Құпиясөз<input name="password" type="password" minlength="8" required placeholder="Кемінде 8 таңба"></label><button class="primary">${setup?'Кабинетті ашу':'Кіру'}</button></form>`;modal.showModal();document.querySelector('#loginForm').onsubmit=async e=>{e.preventDefault();const password=new FormData(e.target).get('password'),result=await api(setup?'/api/admin/setup':'/api/admin/login',{method:'POST',body:JSON.stringify({password})});if(result.ok){modal.close();showToast('Әкімші режимі ашылды')}else showToast(result.error||'Кіру мүмкін болмады')}};
+const api=async(path,options={})=>{
+ try{
+  const data=options.body?JSON.parse(options.body):{};
+  if(path==='/api/status'){const {data:{session}}=await dbClient.auth.getSession();return {ok:true,adminConfigured:true,loggedIn:!!session}}
+  if(path==='/api/registrations'&&options.method==='POST'){const {error}=await dbClient.from('registrations').insert(data);return error?{error:error.message}:{ok:true}}
+  if(path==='/api/history'&&!options.method){const {data:rows,error}=await dbClient.from('history').select('*').order('id',{ascending:false});return error?{error:error.message}:rows}
+  if(path==='/api/photos'&&!options.method){const {data:rows,error}=await dbClient.from('photos').select('*').order('id',{ascending:false});return error?{error:error.message}:rows}
+  if(path==='/api/history'&&options.method==='POST'){const {error}=await dbClient.from('history').insert(data);return error?{error:error.message}:{ok:true}}
+  if(path==='/api/photos'&&options.method==='POST'){
+   const blob=await (await fetch(data.data)).blob(),name=`${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`;
+   const {error:uploadError}=await dbClient.storage.from('tournament-photos').upload(name,blob,{contentType:'image/jpeg'});if(uploadError)return {error:uploadError.message};
+   const {data:urlData}=dbClient.storage.from('tournament-photos').getPublicUrl(name);const {error}=await dbClient.from('photos').insert({url:urlData.publicUrl,caption:data.caption});return error?{error:error.message}:{ok:true}
+  }
+  return {error:'Сұраныс қолжетімсіз'};
+ }catch{return {error:'Онлайн базаға қосылу мүмкін болмады'}}
+};
+document.querySelector('#loginBtn').onclick=async()=>{const {data:{session}}=await dbClient.auth.getSession();if(session){showToast('Әкімші режимі белсенді');return}content.innerHTML=`<form class="form" id="loginForm"><h2>Әкімші кабинеті</h2><p>Кіру сілтемесі тек әкімші email-ына жіберіледі.</p><label>Email<input name="email" type="email" required placeholder="name@example.com"></label><button class="primary">Кіру сілтемесін жіберу</button></form>`;modal.showModal();document.querySelector('#loginForm').onsubmit=async e=>{e.preventDefault();const email=new FormData(e.target).get('email'),{error}=await dbClient.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin}});if(!error){modal.close();showToast('Кіру сілтемесі email-ға жіберілді')}else showToast(error.message)}};
 const saved=JSON.parse(localStorage.getItem('orazbekRegistrations')||'[]').filter(r=>r.event==='INGENIUM QUIZ').length;document.querySelector('#participantCount').textContent=18+saved;
 const reveal=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));
 const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('nav a')];addEventListener('scroll',()=>{let id='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-160)id=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id))});
